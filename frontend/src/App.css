@@ -1,0 +1,694 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f7f4ed;
+  color: #171717;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* ================= APP ================= */
+
+.app {
+  min-height: 100vh;
+  background: #f7f4ed;
+  color: #171717;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  min-height: 82px;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #111827;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,.15);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c9a45c;
+  color: #c9a45c;
+  font-size: 25px;
+}
+
+.brand h2 {
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.brand span {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #c9a45c;
+}
+
+.navbar nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.navbar nav a {
+  color: #f5f5f5;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.navbar nav a:hover {
+  color: #c9a45c;
+}
+
+.nav-button {
+  background: #c9a45c;
+  color: #111827;
+  padding: 12px 20px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  min-height: 650px;
+  padding: 90px 7%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 70px;
+  background:
+    linear-gradient(135deg, #111827 0%, #1c2638 60%, #243047 100%);
+  color: white;
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.eyebrow {
+  color: #c9a45c;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 6vw, 76px);
+  line-height: 1.05;
+  margin-bottom: 25px;
+  color: white;
+}
+
+.hero h1 span {
+  color: #c9a45c;
+}
+
+.hero p {
+  max-width: 600px;
+  color: #d6d9df;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.gold-button,
+.outline-button {
+  display: inline-block;
+  padding: 14px 23px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.gold-button {
+  background: #c9a45c;
+  color: #111827;
+}
+
+.outline-button {
+  border: 1px solid #c9a45c;
+  color: #fff;
+}
+
+.gold-button:hover,
+.outline-button:hover {
+  opacity: .85;
+}
+
+/* ================= HERO VISUAL ================= */
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.visual-border {
+  width: 390px;
+  height: 430px;
+  border: 1px solid #c9a45c;
+  outline: 1px solid rgba(201,164,92,.25);
+  outline-offset: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: rgba(255,255,255,.03);
+}
+
+.scale {
+  font-size: 95px;
+  color: #c9a45c;
+  margin-bottom: 25px;
+}
+
+.visual-border span {
+  color: #c9a45c;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.visual-border h3 {
+  color: white;
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+.visual-border p {
+  color: #bbb;
+  margin-top: 10px;
+}
+
+/* ================= ABOUT ================= */
+
+.about {
+  padding: 100px 8%;
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 80px;
+  background: #fff;
+}
+
+.about-title h2 {
+  font-size: 48px;
+  line-height: 1.1;
+  color: #111827;
+}
+
+.about-title h2 span {
+  color: #a77d32;
+}
+
+.about-text p {
+  color: #4b5563;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.about-text strong {
+  color: #111827;
+}
+
+.text-link {
+  color: #a77d32;
+  font-weight: bold;
+}
+
+/* ================= LEADERSHIP ================= */
+
+.ceo {
+  padding: 100px 8%;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 80px;
+  align-items: center;
+  background: #f1ede4;
+}
+
+.ceo-photo {
+  display: flex;
+  justify-content: center;
+}
+
+.photo-placeholder {
+  width: 380px;
+  height: 440px;
+  background: #172033;
+  border: 1px solid #c9a45c;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #c9a45c;
+}
+
+.photo-placeholder div {
+  font-size: 90px;
+}
+
+.photo-placeholder span {
+  letter-spacing: 4px;
+  margin-top: 20px;
+}
+
+.ceo-info h2 {
+  font-size: 52px;
+  line-height: 1.1;
+  color: #111827;
+  margin-bottom: 15px;
+}
+
+.ceo-info h2 span {
+  color: #a77d32;
+}
+
+.ceo-info h3 {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.ceo-info p {
+  color: #4b5563;
+  margin-bottom: 20px;
+}
+
+/* ================= SERVICES ================= */
+
+.services {
+  padding: 100px 8%;
+  background: #111827;
+  color: white;
+}
+
+.services-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+.services-heading h2 {
+  font-size: 48px;
+  color: white;
+}
+
+.services-heading p {
+  max-width: 450px;
+  color: #cbd5e1;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  padding: 35px;
+  border: 1px solid #344054;
+  background: #172033;
+  min-height: 220px;
+  transition: .3s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: #c9a45c;
+}
+
+.service-card span {
+  color: #c9a45c;
+  font-weight: bold;
+}
+
+.service-card h3 {
+  margin: 25px 0 12px;
+  color: white;
+}
+
+.service-card p {
+  color: #b9c0cc;
+}
+
+/* ================= CONSULTATION ================= */
+
+.consultation-section {
+  padding: 100px 8%;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 70px;
+  background: #f7f4ed;
+}
+
+.consultation-heading h2 {
+  font-size: 48px;
+  line-height: 1.1;
+  color: #111827;
+}
+
+.consultation-heading h2 span {
+  color: #a77d32;
+}
+
+.consultation-heading p {
+  color: #555;
+  margin-top: 20px;
+  max-width: 500px;
+}
+
+.registration-fee {
+  margin-top: 25px;
+  font-size: 18px;
+  color: #222;
+}
+
+.registration-fee strong {
+  color: #a77d32;
+}
+
+/* ================= FORM CARD ================= */
+
+.consultation-card {
+  background: white;
+  padding: 40px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.08);
+  border-top: 4px solid #c9a45c;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #222;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #222;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #c9a45c;
+}
+
+.form-submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: #111827;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.form-submit:hover {
+  background: #a77d32;
+}
+
+.form-note {
+  color: #777;
+  font-size: 12px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* ================= REGISTRATION FEE BOX ================= */
+
+.registration-fee-box {
+  padding: 20px;
+  background: #f3eee3;
+  border-left: 4px solid #c9a45c;
+  margin-bottom: 22px;
+}
+
+.registration-fee-box span {
+  display: block;
+  color: #444;
+}
+
+.registration-fee-box strong {
+  display: block;
+  color: #a77d32;
+  font-size: 25px;
+}
+
+.registration-fee-box small {
+  color: #666;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-details {
+  padding: 70px 8%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  background: #172033;
+}
+
+.contact-box {
+  padding: 25px;
+  border: 1px solid #354052;
+}
+
+.contact-box > span {
+  color: #c9a45c;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.phone-number,
+.email-link {
+  display: block;
+  color: white;
+  margin: 12px 0;
+  word-break: break-word;
+}
+
+.contact-box p {
+  color: #d1d5db;
+  margin-top: 12px;
+}
+
+.contact-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.call-button,
+.whatsapp-button {
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.call-button {
+  background: #c9a45c;
+  color: #111827;
+}
+
+.whatsapp-button {
+  background: #fff;
+  color: #111827;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+  padding: 60px 8%;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 50px;
+  background: #0b1120;
+  color: white;
+}
+
+footer h3 {
+  color: white;
+}
+
+footer h4 {
+  color: #c9a45c;
+  margin-bottom: 15px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+footer p {
+  color: #b8bec9;
+  margin-bottom: 7px;
+}
+
+/* ================= SUCCESS ================= */
+
+.success-message {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.success-icon {
+  width: 60px;
+  height: 60px;
+  margin: auto;
+  border-radius: 50%;
+  background: #c9a45c;
+  color: #111827;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.success-message h3 {
+  margin: 20px 0 10px;
+  color: #111827;
+}
+
+.success-message p {
+  color: #555;
+  margin-bottom: 12px;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 900px) {
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .navbar nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .hero,
+  .about,
+  .ceo,
+  .consultation-section {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    text-align: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    margin-top: 30px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  .nav-button {
+    display: none;
+  }
+
+  .hero,
+  .about,
+  .ceo,
+  .services,
+  .consultation-section {
+    padding: 65px 5%;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .about-title h2,
+  .ceo-info h2,
+  .services-heading h2,
+  .consultation-heading h2 {
+    font-size: 38px;
+  }
+
+  .visual-border,
+  .photo-placeholder {
+    width: 100%;
+    height: 350px;
+  }
+
+  .service-grid,
+  .contact-details,
+  footer {
+    grid-template-columns: 1fr;
+  }
+
+  .consultation-card {
+    padding: 25px;
+  }
+}

@@ -1,6 +1,8 @@
 import "./Admin.css";
 import { useState } from "react";
 
+const API_URL = "https://relief-law-backend.vercel.app";
+
 function Admin() {
   const [loggedIn, setLoggedIn] = useState(false);
   const [email, setEmail] = useState("");
@@ -16,7 +18,7 @@ function Admin() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/admin/login",
+        `${API_URL}/api/admin/login`,
         {
           method: "POST",
           headers: {
@@ -33,25 +35,29 @@ function Admin() {
 
       if (result.success) {
         setLoggedIn(true);
-        loadRegistrations();
+        loadRegistrations(result.token);
       } else {
         setError(result.message);
       }
     } catch (error) {
       console.error(error);
-
-      setError(
-        "Backend se connection nahi ho raha."
-      );
+      setError("Backend se connection nahi ho raha.");
     }
   };
 
   /* ================= LOAD REGISTRATIONS ================= */
 
-  const loadRegistrations = async () => {
+  const loadRegistrations = async (token) => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/admin/registrations"
+        `${API_URL}/api/admin/registrations`,
+        {
+          headers: token
+            ? {
+                Authorization: `Bearer ${token}`,
+              }
+            : {},
+        }
       );
 
       const result = await response.json();
@@ -63,46 +69,7 @@ function Admin() {
       }
     } catch (error) {
       console.error(error);
-
-      setError(
-        "Registrations load nahi ho rahi."
-      );
-    }
-  };
-
-  /* ================= UPDATE PAYMENT ================= */
-
-  const updatePayment = async (
-    id,
-    paymentStatus
-  ) => {
-    try {
-      const response = await fetch(
-        `http://localhost:5000/api/admin/registrations/${id}/payment`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            paymentStatus,
-          }),
-        }
-      );
-
-      const result = await response.json();
-
-      if (result.success) {
-        loadRegistrations();
-      } else {
-        alert(result.message);
-      }
-    } catch (error) {
-      console.error(error);
-
-      alert(
-        "Payment status update nahi ho saka."
-      );
+      setError("Registrations load nahi ho rahi.");
     }
   };
 
@@ -111,7 +78,6 @@ function Admin() {
   if (!loggedIn) {
     return (
       <div className="admin-page">
-
         <div className="admin-login">
 
           <div className="admin-logo">
@@ -122,9 +88,7 @@ function Admin() {
             RELIEF LAW COMPANY
           </div>
 
-          <h1>
-            Admin Login
-          </h1>
+          <h1>Admin Login</h1>
 
           <p>
             Authorized administration only.
@@ -173,7 +137,6 @@ function Admin() {
           </form>
 
         </div>
-
       </div>
     );
   }
@@ -203,12 +166,9 @@ function Admin() {
   return (
     <div className="admin-dashboard">
 
-      {/* HEADER */}
-
       <header className="admin-header">
 
         <div>
-
           <div className="admin-brand">
             ⚖ RELIEF LAW COMPANY
           </div>
@@ -216,7 +176,6 @@ function Admin() {
           <span>
             ADMINISTRATION PANEL
           </span>
-
         </div>
 
         <button
@@ -233,17 +192,11 @@ function Admin() {
 
       </header>
 
-
-      {/* MAIN */}
-
       <main className="admin-main">
-
-        {/* TITLE */}
 
         <div className="admin-title">
 
           <div>
-
             <div className="eyebrow">
               PRIVATE ADMIN AREA
             </div>
@@ -251,85 +204,46 @@ function Admin() {
             <h1>
               Client Dashboard
             </h1>
-
           </div>
 
           <button
             className="refresh-button"
-            onClick={loadRegistrations}
+            onClick={() => loadRegistrations()}
           >
             ↻ Refresh
           </button>
 
         </div>
 
-
-        {/* STATS */}
-
         <section className="admin-stats">
 
           <div className="stat-card">
-
-            <span>
-              Total Clients
-            </span>
-
-            <strong>
-              {total}
-            </strong>
-
+            <span>Total Clients</span>
+            <strong>{total}</strong>
           </div>
 
-
           <div className="stat-card">
-
-            <span>
-              Pending
-            </span>
-
-            <strong>
-              {pending}
-            </strong>
-
+            <span>Pending</span>
+            <strong>{pending}</strong>
           </div>
 
-
           <div className="stat-card">
-
-            <span>
-              Paid
-            </span>
-
-            <strong>
-              {paid}
-            </strong>
-
+            <span>Paid</span>
+            <strong>{paid}</strong>
           </div>
 
-
           <div className="stat-card">
-
-            <span>
-              Pending Payment
-            </span>
-
-            <strong>
-              {pendingPayment}
-            </strong>
-
+            <span>Pending Payment</span>
+            <strong>{pendingPayment}</strong>
           </div>
 
         </section>
-
-
-        {/* REGISTRATIONS */}
 
         <section className="registrations-section">
 
           <div className="section-heading">
 
             <div>
-
               <div className="eyebrow">
                 CLIENT RECORDS
               </div>
@@ -337,19 +251,15 @@ function Admin() {
               <h2>
                 Registrations
               </h2>
-
             </div>
 
           </div>
-
 
           {registrations.length === 0 ? (
 
             <div className="empty-state">
 
-              <div>
-                ⚖
-              </div>
+              <div>⚖</div>
 
               <h3>
                 No registrations yet
@@ -371,39 +281,16 @@ function Admin() {
                 <thead>
 
                   <tr>
-
-                    <th>
-                      Name
-                    </th>
-
-                    <th>
-                      Phone
-                    </th>
-
-                    <th>
-                      Email
-                    </th>
-
-                    <th>
-                      Legal Matter
-                    </th>
-
-                    <th>
-                      Fee
-                    </th>
-
-                    <th>
-                      Payment
-                    </th>
-
-                    <th>
-                      Date
-                    </th>
-
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Legal Matter</th>
+                    <th>Fee</th>
+                    <th>Payment</th>
+                    <th>Date</th>
                   </tr>
 
                 </thead>
-
 
                 <tbody>
 
@@ -414,7 +301,7 @@ function Admin() {
 
                         <td>
                           <strong>
-                            {client.name}
+                            {client.name || client.fullname}
                           </strong>
                         </td>
 
@@ -427,48 +314,25 @@ function Admin() {
                         </td>
 
                         <td>
-                          {client.legalMatter}
+                          {client.legalMatter ||
+                            client.position}
                         </td>
 
                         <td>
                           Rs.{" "}
-                          {client.registrationFee}
+                          {client.registrationFee || "1,000"}
                         </td>
 
                         <td>
-
-                          <select
-                            value={
-                              client.paymentStatus
-                            }
-                            onChange={(e) =>
-                              updatePayment(
-                                client.id,
-                                e.target.value
-                              )
-                            }
-                          >
-
-                            <option value="Pending">
-                              Pending
-                            </option>
-
-                            <option value="Paid">
-                              Paid
-                            </option>
-
-                            <option value="Failed">
-                              Failed
-                            </option>
-
-                          </select>
-
+                          {client.paymentStatus || "Pending"}
                         </td>
 
                         <td>
-                          {new Date(
-                            client.registeredAt
-                          ).toLocaleDateString()}
+                          {client.registeredAt
+                            ? new Date(
+                                client.registeredAt
+                              ).toLocaleDateString()
+                            : "-"}
                         </td>
 
                       </tr>

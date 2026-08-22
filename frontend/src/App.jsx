@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import "./index.css";
 import ceoImage from "./assets/ceo.jpg";
-
-const API_URL = "http://localhost:5000";
+ const API_URL = "http://127.0.0.1:5000";
 
 function App() {
   const [registration, setRegistration] = useState({
@@ -23,25 +22,32 @@ function App() {
 
   const [registrationMessage, setRegistrationMessage] = useState("");
   const [consultationMessage, setConsultationMessage] = useState("");
-  const [loading, setLoading] = useState(false);
+
+  const [registrationLoading, setRegistrationLoading] = useState(false);
+  const [consultationLoading, setConsultationLoading] = useState(false);
 
   const handleRegistrationChange = (e) => {
-    setRegistration({
-      ...registration,
+    setRegistration((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const handleConsultationChange = (e) => {
-    setConsultation({
-      ...consultation,
+    setConsultation((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
+
+  // =========================
+  // REGISTRATION
+  // =========================
 
   const handleRegistrationSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
+
+    setRegistrationLoading(true);
     setRegistrationMessage("");
 
     try {
@@ -53,39 +59,56 @@ function App() {
         body: JSON.stringify(registration),
       });
 
-      const data = await response.json();
+      const text = await response.text();
 
-      if (response.ok) {
-        setRegistrationMessage(
-          data.message ||
-            "Registration submitted successfully. Payment status: Pending."
-        );
+      let data;
 
-        setRegistration({
-          fullName: "",
-          phone: "",
-          email: "",
-          password: "",
-          legalMatter: "",
-        });
-      } else {
-        setRegistrationMessage(
-          data.message || "Registration could not be submitted."
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = {
+          message: text || "Server returned an invalid response.",
+        };
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || `Registration failed (${response.status})`
         );
       }
-    } catch (error) {
-      console.error(error);
+
       setRegistrationMessage(
-        "Server se connection nahi ho raha. Backend server check karein."
+        data.message ||
+          "Registration submitted successfully. Payment status: Pending."
+      );
+
+      setRegistration({
+        fullName: "",
+        phone: "",
+        email: "",
+        password: "",
+        legalMatter: "",
+      });
+    } catch (error) {
+      console.error("REGISTRATION ERROR:", error);
+
+      setRegistrationMessage(
+        error.message ||
+          "Registration submit nahi ho saki. Backend check karein."
       );
     } finally {
-      setLoading(false);
+      setRegistrationLoading(false);
     }
   };
 
+  // =========================
+  // CONSULTATION
+  // =========================
+
   const handleConsultationSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
+
+    setConsultationLoading(true);
     setConsultationMessage("");
 
     try {
@@ -97,36 +120,51 @@ function App() {
         body: JSON.stringify(consultation),
       });
 
-      const data = await response.json();
+      const text = await response.text();
 
-      if (response.ok) {
-        setConsultationMessage(
-          data.message ||
-            "Consultation request submitted successfully."
-        );
+      let data;
 
-        setConsultation({
-          fullName: "",
-          phone: "",
-          email: "",
-          legalMatter: "",
-          description: "",
-        });
-      } else {
-        setConsultationMessage(
-          data.message ||
-            "Consultation request could not be submitted."
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = {
+          message: text || "Server returned an invalid response.",
+        };
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || `Consultation failed (${response.status})`
         );
       }
-    } catch (error) {
-      console.error(error);
+
       setConsultationMessage(
-        "Server se connection nahi ho raha. Backend server check karein."
+        data.message ||
+          "Consultation request submitted successfully."
+      );
+
+      setConsultation({
+        fullName: "",
+        phone: "",
+        email: "",
+        legalMatter: "",
+        description: "",
+      });
+    } catch (error) {
+      console.error("CONSULTATION ERROR:", error);
+
+      setConsultationMessage(
+        error.message ||
+          "Consultation submit nahi ho saki. Backend check karein."
       );
     } finally {
-      setLoading(false);
+      setConsultationLoading(false);
     }
   };
+
+  // =========================
+  // SCROLL
+  // =========================
 
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({
@@ -509,9 +547,7 @@ function App() {
             onSubmit={handleRegistrationSubmit}
           >
 
-            <label>
-              Full Name
-            </label>
+            <label>Full Name</label>
 
             <input
               type="text"
@@ -522,9 +558,7 @@ function App() {
               required
             />
 
-            <label>
-              Phone Number
-            </label>
+            <label>Phone Number</label>
 
             <input
               type="tel"
@@ -535,9 +569,7 @@ function App() {
               required
             />
 
-            <label>
-              Email Address
-            </label>
+            <label>Email Address</label>
 
             <input
               type="email"
@@ -548,9 +580,7 @@ function App() {
               required
             />
 
-            <label>
-              Create Password
-            </label>
+            <label>Create Password</label>
 
             <input
               type="password"
@@ -561,9 +591,7 @@ function App() {
               required
             />
 
-            <label>
-              Legal Matter
-            </label>
+            <label>Legal Matter</label>
 
             <select
               name="legalMatter"
@@ -603,23 +631,16 @@ function App() {
             </select>
 
             <div className="fee-note">
-
-              <strong>
-                Registration Fee
-              </strong>
-
-              <span>
-                Rs. 1,000
-              </span>
-
+              <strong>Registration Fee</strong>
+              <span>Rs. 1,000</span>
             </div>
 
             <button
               type="submit"
               className="primary-btn full-btn"
-              disabled={loading}
+              disabled={registrationLoading}
             >
-              {loading
+              {registrationLoading
                 ? "Submitting..."
                 : "Submit Registration →"}
             </button>
@@ -670,9 +691,7 @@ function App() {
           onSubmit={handleConsultationSubmit}
         >
 
-          <label>
-            Full Name
-          </label>
+          <label>Full Name</label>
 
           <input
             type="text"
@@ -683,9 +702,7 @@ function App() {
             required
           />
 
-          <label>
-            Phone Number
-          </label>
+          <label>Phone Number</label>
 
           <input
             type="tel"
@@ -696,9 +713,7 @@ function App() {
             required
           />
 
-          <label>
-            Email Address
-          </label>
+          <label>Email Address</label>
 
           <input
             type="email"
@@ -709,9 +724,7 @@ function App() {
             required
           />
 
-          <label>
-            Legal Matter
-          </label>
+          <label>Legal Matter</label>
 
           <select
             name="legalMatter"
@@ -766,9 +779,9 @@ function App() {
           <button
             type="submit"
             className="primary-btn full-btn"
-            disabled={loading}
+            disabled={consultationLoading}
           >
-            {loading
+            {consultationLoading
               ? "Submitting..."
               : "Submit Consultation Request →"}
           </button>
@@ -796,14 +809,9 @@ function App() {
         <div className="contact-grid">
 
           <div className="contact-card">
+            <span>CALL / WHATSAPP</span>
 
-            <span>
-              CALL / WHATSAPP
-            </span>
-
-            <strong>
-              0334-4403142
-            </strong>
+            <strong>0334-4403142</strong>
 
             <div className="contact-buttons">
 
@@ -820,18 +828,12 @@ function App() {
               </a>
 
             </div>
-
           </div>
 
           <div className="contact-card">
+            <span>CALL / WHATSAPP</span>
 
-            <span>
-              CALL / WHATSAPP
-            </span>
-
-            <strong>
-              0300-4415038
-            </strong>
+            <strong>0300-4415038</strong>
 
             <div className="contact-buttons">
 
@@ -848,14 +850,11 @@ function App() {
               </a>
 
             </div>
-
           </div>
 
           <div className="contact-card">
 
-            <span>
-              EMAIL
-            </span>
+            <span>EMAIL</span>
 
             <strong>
               relieflawcompany@gmail.com
@@ -869,9 +868,7 @@ function App() {
 
           <div className="contact-card">
 
-            <span>
-              OFFICE
-            </span>
+            <span>OFFICE</span>
 
             <strong>
               Mozang Adda, Ali Plaza
@@ -891,9 +888,7 @@ function App() {
 
         <div className="footer-brand">
 
-          <span>
-            ⚖
-          </span>
+          <span>⚖</span>
 
           <div>
 
@@ -911,29 +906,17 @@ function App() {
 
         <div className="footer-contact">
 
-          <span>
-            CONTACT
-          </span>
+          <span>CONTACT</span>
 
-          <p>
-            0334-4403142
-          </p>
-
-          <p>
-            0300-4415038
-          </p>
-
-          <p>
-            relieflawcompany@gmail.com
-          </p>
+          <p>0334-4403142</p>
+          <p>0300-4415038</p>
+          <p>relieflawcompany@gmail.com</p>
 
         </div>
 
         <div className="footer-office">
 
-          <span>
-            OFFICE
-          </span>
+          <span>OFFICE</span>
 
           <p>
             Mozang Adda, Ali Plaza

@@ -14,7 +14,7 @@ function AdminLogin() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/admin/login",
+        "https://relief-law-backend.vercel.app/api/admin/login",
         {
           method: "POST",
           headers: {
@@ -32,22 +32,18 @@ function AdminLogin() {
       console.log("ADMIN LOGIN RESPONSE:", result);
 
       if (!response.ok || !result.success) {
-        setError(
-          result.message || "Invalid admin login."
-        );
+        setError(result.message || "Invalid admin login.");
         return;
       }
 
-      // Admin login successful
       localStorage.setItem("isAdmin", "true");
 
       alert("Admin Login Successful!");
-
     } catch (error) {
       console.error("LOGIN ERROR:", error);
 
       setError(
-        "Backend se connection nahi ho raha. Please check port 5000."
+        "Backend se connection nahi ho raha. Please check backend URL."
       );
     } finally {
       setLoading(false);
@@ -56,12 +52,8 @@ function AdminLogin() {
 
   return (
     <div className="admin-page">
-
       <div className="admin-card">
-
-        <div className="admin-logo">
-          ⚖
-        </div>
+        <div className="admin-logo">⚖</div>
 
         <h1>RELIEF LAW COMPANY</h1>
 
@@ -76,16 +68,13 @@ function AdminLogin() {
         )}
 
         <form onSubmit={handleLogin}>
-
           <div className="admin-field">
             <label>Admin Email</label>
 
             <input
               type="email"
               value={email}
-              onChange={(e) =>
-                setEmail(e.target.value)
-              }
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Admin email"
               required
             />
@@ -97,9 +86,7 @@ function AdminLogin() {
             <input
               type="password"
               value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Admin password"
               required
             />
@@ -110,15 +97,10 @@ function AdminLogin() {
             disabled={loading}
             className="admin-login-button"
           >
-            {loading
-              ? "Signing in..."
-              : "Admin Login →"}
+            {loading ? "Signing in..." : "Admin Login →"}
           </button>
-
         </form>
-
       </div>
-
     </div>
   );
 }

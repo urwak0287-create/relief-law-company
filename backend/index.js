@@ -99,12 +99,14 @@ app.post("/api/register", async (req, res) => {
       });
     }
 
-    const { data: existingClient, error: checkError } =
-      await supabase
-        .from("registrations")
-        .select("id, email")
-        .eq("email", email)
-        .maybeSingle();
+    const {
+      data: existingClient,
+      error: checkError,
+    } = await supabase
+      .from("registrations")
+      .select("id, email")
+      .eq("email", email)
+      .maybeSingle();
 
     if (checkError) {
       return res.status(500).json({

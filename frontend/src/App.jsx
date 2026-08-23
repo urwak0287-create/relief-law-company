@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./index.css";
 import ceoImage from "./assets/ceo.jpg";
- const API_URL = "http://127.0.0.1:5000";
+ const API_URL = "https://relief-law-backend.vercel.app";
 
 function App() {
   const [registration, setRegistration] = useState({
